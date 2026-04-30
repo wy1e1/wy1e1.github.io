@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fde8d0"/>
+      <stop offset="100%" style="stop-color:#f5d0a9"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="60%" style="stop-color:#4338ca"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </linearGradient>
+    <radialGradient id="cheekL" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#f9a8d4;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#f9a8d4;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="cheekR" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#f9a8d4;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#f9a8d4;stop-opacity:0"/>
+    </radialGradient>
+    <clipPath id="circle">
+      <circle cx="200" cy="200" r="190"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="200" fill="url(#bg)"/>
+
+  <g clip-path="url(#circle)">
+    <!-- Neck -->
+    <rect x="170" y="300" width="60" height="60" rx="10" fill="url(#skinGrad)"/>
+
+    <!-- Shoulders / Clothing -->
+    <ellipse cx="200" cy="400" rx="140" ry="80" fill="#4338ca"/>
+    <ellipse cx="200" cy="400" rx="130" ry="72" fill="#4f46e5"/>
+    <!-- Collar -->
+    <path d="M170 340 L200 370 L230 340" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Face -->
+    <ellipse cx="200" cy="220" rx="88" ry="100" fill="url(#skinGrad)"/>
+
+    <!-- Ears -->
+    <ellipse cx="110" cy="220" rx="16" ry="22" fill="#f5d0a9"/>
+    <ellipse cx="110" cy="220" rx="9" ry="14" fill="#f0c090"/>
+    <ellipse cx="290" cy="220" rx="16" ry="22" fill="#f5d0a9"/>
+    <ellipse cx="290" cy="220" rx="9" ry="14" fill="#f0c090"/>
+
+    <!-- Hair back -->
+    <ellipse cx="200" cy="170" rx="105" ry="95" fill="url(#hair)"/>
+
+    <!-- Hair top volume -->
+    <path d="M95 190 Q100 100 200 85 Q300 100 305 190" fill="url(#hair)"/>
+
+    <!-- Hair bangs - anime style -->
+    <path d="M120 180 Q130 130 160 155 Q155 120 185 145 Q180 110 210 135 Q215 105 240 140 Q245 115 270 155 Q275 130 285 180" fill="url(#hair)"/>
+    <!-- Side hair strands -->
+    <path d="M108 190 Q100 220 105 280 Q108 290 115 285 Q120 250 118 210 Z" fill="url(#hair)"/>
+    <path d="M292 190 Q300 220 295 280 Q292 290 285 285 Q280 250 282 210 Z" fill="url(#hair)"/>
+
+    <!-- Eyebrows -->
+    <path d="M148 195 Q165 185 180 192" fill="none" stroke="#312e81" stroke-width="3" stroke-linecap="round"/>
+    <path d="M220 192 Q235 185 252 195" fill="none" stroke="#312e81" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Eyes - large anime style -->
+    <!-- Left eye -->
+    <ellipse cx="165" cy="215" rx="22" ry="24" fill="white"/>
+    <ellipse cx="168" cy="217" rx="14" ry="16" fill="url(#eyeGrad)"/>
+    <ellipse cx="168" cy="217" rx="9" ry="10" fill="#1e1b4b"/>
+    <circle cx="160" cy="210" r="5" fill="white" opacity="0.9"/>
+    <circle cx="174" cy="222" r="3" fill="white" opacity="0.6"/>
+    <!-- Left eyelid line -->
+    <path d="M143 205 Q165 195 187 207" fill="none" stroke="#312e81" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Right eye -->
+    <ellipse cx="235" cy="215" rx="22" ry="24" fill="white"/>
+    <ellipse cx="232" cy="217" rx="14" ry="16" fill="url(#eyeGrad)"/>
+    <ellipse cx="232" cy="217" rx="9" ry="10" fill="#1e1b4b"/>
+    <circle cx="226" cy="210" r="5" fill="white" opacity="0.9"/>
+    <circle cx="238" cy="222" r="3" fill="white" opacity="0.6"/>
+    <!-- Right eyelid line -->
+    <path d="M213 207 Q235 195 257 205" fill="none" stroke="#312e81" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Blush cheeks -->
+    <ellipse cx="140" cy="245" rx="20" ry="12" fill="url(#cheekL)"/>
+    <ellipse cx="260" cy="245" rx="20" ry="12" fill="url(#cheekR)"/>
+
+    <!-- Nose -->
+    <path d="M197 240 Q200 248 203 240" fill="none" stroke="#deb887" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Mouth - gentle smile -->
+    <path d="M182 265 Q200 280 218 265" fill="none" stroke="#c9777a" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Hair highlight -->
+    <path d="M160 120 Q175 110 185 130" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Outer ring decoration -->
+  <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+</svg>

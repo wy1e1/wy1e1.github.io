@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="李越的个人作品集 - 创作者 / 设计师 / AI探索者" />
+<meta name="keywords" content="李越, 作品集, AI, 创作者, 设计, 即梦" />
+<meta name="author" content="李越" />
+<title>李越 · 个人作品集</title>
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+        },
+        colors: {
+          accent: {
+            DEFAULT: '#6366f1',
+            light: '#818cf8',
+            dark: '#4f46e5',
+          },
+        },
+        animation: {
+          'fade-up': 'fadeUp 0.8s ease-out forwards',
+          'fade-in': 'fadeIn 1s ease-out forwards',
+          'float': 'float 6s ease-in-out infinite',
+          'pulse-slow': 'pulse 4s ease-in-out infinite',
+        },
+        keyframes: {
+          fadeUp: {
+            '0%': { opacity: '0', transform: 'translateY(30px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+          },
+          fadeIn: {
+            '0%': { opacity: '0' },
+            '100%': { opacity: '1' },
+          },
+          float: {
+            '0%, 100%': { transform: 'translateY(0px)' },
+            '50%': { transform: 'translateY(-20px)' },
+          },
+        },
+      },
+    },
+  };
+</script>
+
+<!-- React + Babel -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    cursor: none;
+  }
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor-dot, .cursor-ring { display: none !important; }
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.6); }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Cursor */
+  .cursor-dot, .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: #6366f1;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1.5px solid #6366f1;
+    transition: transform 0.3s ease-out, width 0.3s, height 0.3s, opacity 0.3s;
+  }
+  .cursor-ring.hover {
+    width: 60px; height: 60px;
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.4);
+  }
+
+  /* Display font */
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .dark .glass {
+    background: rgba(20, 20, 28, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .dark .glass-strong {
+    background: rgba(15, 15, 25, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  /* Gradient text - 深邃大气：墨蓝 → 钢灰 → 古铜 */
+  .gradient-text {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 30%, #57534e 65%, #92733b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% 200%;
+    animation: gradientText 12s ease infinite;
+  }
+  .dark .gradient-text {
+    background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 30%, #a8a29e 65%, #c9a76b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% 200%;
+    animation: gradientText 12s ease infinite;
+  }
+  @keyframes gradientText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Grain overlay (fixed, full page) - 更细腻 */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .dark .grain { opacity: 0.10; mix-blend-mode: soft-light; }
+
+  /* Page background base - 沉稳暖灰底 */
+  .page-bg-base {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse at top left, #ece8e0 0%, transparent 55%),
+      radial-gradient(ellipse at bottom right, #dde1e6 0%, transparent 55%),
+      radial-gradient(ellipse at center, #f5f3ee 0%, #efece6 70%);
+  }
+  .dark .page-bg-base {
+    background:
+      radial-gradient(ellipse at top left, #1a1f2e 0%, transparent 55%),
+      radial-gradient(ellipse at bottom right, #15171c 0%, transparent 55%),
+      radial-gradient(ellipse at center, #0c0d11 0%, #07080b 70%);
+  }
+
+  /* Floating blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  /* Loader */
+  .page-loader {
+    position: fixed;
+    inset: 0;
+    background: #0a0a0a;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s, visibility 0.6s;
+  }
+  .page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .loader-text {
+    color: white;
+    font-weight: 300;
+    letter-spacing: 0.5em;
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+  .loader-text span {
+    display: inline-block;
+    animation: loaderLetter 1.5s ease-in-out infinite;
+  }
+  @keyframes loaderLetter {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  /* Skill bar */
+  .skill-bar { transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* Card hover */
+  .portfolio-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .portfolio-card:hover { transform: translateY(-8px); }
+  .portfolio-card:hover .card-image { transform: scale(1.05); }
+  .card-image { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* Marquee for skills/text */
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  /* Hide outline on focus for mouse, keep for keyboard */
+  *:focus { outline: none; }
+  *:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+</style>
+</head>
+<body class="text-neutral-900 dark:text-neutral-100 transition-colors duration-300 relative">
+<div class="page-bg-base"></div>
+
+<!-- Page Loader -->
+<div id="page-loader" class="page-loader">
+  <div class="loader-text">
+    <span style="animation-delay:0s">P</span>
+    <span style="animation-delay:0.1s">O</span>
+    <span style="animation-delay:0.2s">R</span>
+    <span style="animation-delay:0.3s">T</span>
+    <span style="animation-delay:0.4s">F</span>
+    <span style="animation-delay:0.5s">O</span>
+    <span style="animation-delay:0.6s">L</span>
+    <span style="animation-delay:0.7s">I</span>
+    <span style="animation-delay:0.8s">O</span>
+  </div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Scroll Progress Bar -->
+<div id="scroll-progress" class="fixed top-0 left-0 h-0.5 bg-accent z-50 transition-all" style="width:0%"></div>
+
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ============== DATA ============== */
+
+// 即梦App 作品集数据 - 替换为真实链接即可
+const PORTFOLIO_ITEMS = [
+  {
+    id: 1,
+    title: "城市黄昏 · 光影流转",
+    type: "image",
+    category: "AI图像",
+    thumbnail: "https://i.ibb.co/0VyH1Wcd/jimeng-2026-04-30-8421.png",
+    description: "用即梦App捕捉城市傍晚的光影变化，在暖调与冷调的交汇中呈现都市的诗意瞬间。",
+    tags: ["城市", "光影", "黄昏"],
+  },
+  {
+    id: 2,
+    title: "极简空间 · 几何构成",
+    type: "image",
+    category: "AI图像",
+    thumbnail: "https://i.ibb.co/LdDP3FbR/jimeng-2026-04-30-9127.png",
+    description: "由即梦App生成的极简几何场景，用纯净的线条与色块探索空间的秩序感。",
+    tags: ["极简", "几何", "空间"],
+  },
+  {
+    id: 3,
+    title: "梦境漂浮 · 潜意识画像",
+    type: "image",
+    category: "AI图像",
+    thumbnail: "https://i.ibb.co/7dM36JF1/jimeng-2026-04-30-8745.png",
+    description: "梦境主题的AI图像创作，将潜意识中的漂浮感与超现实意象凝结为静态画面。",
+    tags: ["梦境", "超现实", "概念艺术"],
+  },
+  {
+    id: 4,
+    title: "肖像研究 · 光与影",
+    type: "image",
+    category: "AI图像",
+    thumbnail: "https://i.ibb.co/7JYX2LRr/jimeng-2026-04-30-5950.png",
+    description: "AI生成的人像光影实验，探索面部轮廓在不同光源下的明暗对比与情绪表达。",
+    tags: ["肖像", "光影", "人像"],
+  },
+  {
+    id: 5,
+    title: "未来都市 · 赛博街景",
+    type: "image",
+    category: "AI图像",
+    thumbnail: "https://i.ibb.co/mrRTfMsJ/jimeng-2026-04-30-9141.png",
+    description: "想象中的未来城市街景，霓虹灯光与高耸建筑交织出赛博朋克式的视觉冲击。",
+    tags: ["未来", "城市", "赛博朋克"],
+  },
+  {
+    id: 6,
+    title: "自然纹理 · 有机之美",
+    type: "image",
+    category: "设计",
+    thumbnail: "https://i.ibb.co/Z1XvZJ8X/jimeng-2026-04-30-6270.png",
+    description: "将自然界的纹理与AI图像技术叠加，呈现有机形态的细腻质感与抽象美感。",
+    tags: ["自然", "纹理", "抽象"],
+  },
+  {
+    id: 7,
+    title: "3D 视觉 · 立体光绘",
+    type: "image",
+    category: "设计",
+    thumbnail: "https://i.ibb.co/wZcFxSFz/jimeng-2026-04-30-2653-3-D.png",
+    description: "用即梦App生成的3D立体光绘作品，光线在三维空间中勾勒出流动的抽象造型。",
+    tags: ["3D", "光绘", "立体"],
+  },
+  {
+    id: 8,
+    title: "视觉海报 · 字体实验",
+    type: "image",
+    category: "设计",
+    thumbnail: "https://i.ibb.co/zh0thpcZ/jimeng-2026-04-30-5015.png",
+    description: "AI辅助设计的视觉海报，将字体排版与色彩构成融合为一张有张力的平面作品。",
+    tags: ["海报", "排版", "平面设计"],
+  },
+];
+
+const SKILLS = [
+  { category: "创作", items: [
+    { name: "AI 内容创作", level: 92 },
+    { name: "短视频制作", level: 88 },
+    { name: "视觉设计", level: 85 },
+  ]},
+  { category: "AI & 设计工具", items: [
+    { name: "Claude", level: 95 },
+    { name: "ChatGPT", level: 92 },
+    { name: "Midjourney", level: 90 },
+    { name: "Figma", level: 88 },
+    { name: "即梦 App", level: 85 },
+  ]},
+  { category: "技术", items: [
+    { name: "React / 前端", level: 78 },
+    { name: "Prompt 工程", level: 90 },
+    { name: "数据可视化", level: 70 },
+  ]},
+];
+
+const TIMELINE = [
+  { year: "2026", title: "深耕 AI 创作", desc: "聚焦 AI 视频与图像创作，探索新的视觉语言。" },
+  { year: "2025", title: "开始独立创作", desc: "上线个人作品集，使用即梦 App 持续输出作品。" },
+  { year: "2024", title: "进入 AI 领域", desc: "学习 Prompt 工程与生成式 AI 工具。" },
+  { year: "2023", title: "设计与产品", desc: "从事 UI/UX 设计与产品相关工作。" },
+];
+
+const NAV_LINKS = [
+  { label: "首页", href: "#home" },
+  { label: "关于", href: "#about" },
+  { label: "作品", href: "#portfolio" },
+  { label: "技能", href: "#skills" },
+  { label: "联系", href: "#contact" },
+];
+
+/* ============== HOOKS ============== */
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  });
+}
+
+/* ============== ICONS ============== */
+
+const Icon = ({ name, size = 20, className = "" }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current && window.lucide) {
+      ref.current.innerHTML = '';
+      const el = document.createElement('i');
+      el.setAttribute('data-lucide', name);
+      ref.current.appendChild(el);
+      window.lucide.createIcons({ attrs: { width: size, height: size, 'stroke-width': 1.5 } });
+    }
+  }, [name, size]);
+  return <span ref={ref} className={`inline-flex ${className}`} style={{ width: size, height: size }} />;
+};
+
+/* ============== COMPONENTS ============== */
+
+function Navbar({ dark, setDark }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('home');
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      // active section
+      const sections = ['home','about','portfolio','skills','contact'];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const r = el.getBoundingClientRect();
+          if (r.top <= 120 && r.bottom >= 120) { setActive(id); break; }
+        }
+      }
+    };
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      scrolled ? 'glass-strong border-b border-white/20 dark:border-white/10' : ''
+    }`}>
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex items-center justify-between">
+        <a href="#home" className="font-semibold tracking-tight text-lg hover-target">
+          <span className="text-accent">●</span> Portfolio
+        </a>
+
+        {/* Desktop */}
+        <div className="hidden md:flex items-center gap-1">
+          {NAV_LINKS.map(l => (
+            <a key={l.href} href={l.href}
+               className={`hover-target px-4 py-2 text-sm font-medium rounded-full transition-colors ${
+                 active === l.href.slice(1)
+                   ? 'text-accent'
+                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+               }`}>
+              {l.label}
+            </a>
+          ))}
+          <button onClick={() => setDark(!dark)}
+                  className="hover-target ml-2 w-9 h-9 rounded-full glass flex items-center justify-center hover:scale-110 transition-all"
+                  aria-label="Toggle theme">
+            <Icon name={dark ? 'sun' : 'moon'} size={16} />
+          </button>
+        </div>
+
+        {/* Mobile */}
+        <div className="md:hidden flex items-center gap-2">
+          <button onClick={() => setDark(!dark)}
+                  className="w-9 h-9 rounded-full glass flex items-center justify-center"
+                  aria-label="Toggle theme">
+            <Icon name={dark ? 'sun' : 'moon'} size={16} />
+          </button>
+          <button onClick={() => setOpen(!open)}
+                  className="w-9 h-9 rounded-full glass flex items-center justify-center"
+                  aria-label="Menu">
+            <Icon name={open ? 'x' : 'menu'} size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="md:hidden glass-strong border-t border-white/20 dark:border-white/10">
+          <div className="px-6 py-4 flex flex-col gap-1">
+            {NAV_LINKS.map(l => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)}
+                 className="py-3 px-4 rounded-lg hover:bg-white/30 dark:hover:bg-white/5 text-sm">
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}
+
+function PageBackground({ dark }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1, raf;
+    let targetMx = 0, targetMy = 0, mouseX = 0, mouseY = 0;
+
+    // 沉稳大气调色板 - 低饱和深色系
+    const palettes = {
+      light: [
+        'rgba(30, 41, 59, 0.32)',     // 深海军蓝
+        'rgba(71, 85, 105, 0.30)',    // 钢灰
+        'rgba(120, 113, 108, 0.28)',  // 暖烟灰
+        'rgba(146, 115, 59, 0.22)',   // 古铜
+        'rgba(67, 56, 202, 0.22)',    // 深靛蓝
+        'rgba(87, 83, 78, 0.28)',     // 石墨
+      ],
+      dark: [
+        'rgba(30, 41, 59, 0.55)',     // 深海军
+        'rgba(67, 56, 202, 0.40)',    // 深靛
+        'rgba(146, 115, 59, 0.35)',   // 古铜
+        'rgba(71, 85, 105, 0.45)',    // 钢灰
+        'rgba(87, 49, 49, 0.30)',     // 暗酒红
+        'rgba(50, 55, 70, 0.50)',     // 蓝灰
+      ],
+    };
+    const colors = dark ? palettes.dark : palettes.light;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    // 6 大型流动光斑（速度更慢、范围更广）
+    const orbs = Array.from({ length: 6 }, (_, i) => ({
+      x: 0.1 + Math.random() * 0.8,
+      y: 0.1 + Math.random() * 0.8,
+      vx: (Math.random() - 0.5) * 0.0004,
+      vy: (Math.random() - 0.5) * 0.0004,
+      r: 380 + Math.random() * 320,
+      color: colors[i % colors.length],
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    // 飘动粒子（更稀疏、更内敛）
+    const particles = Array.from({ length: 28 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00025,
+      vy: (Math.random() - 0.5) * 0.00025,
+      size: 0.6 + Math.random() * 1.2,
+      opacity: 0.15 + Math.random() * 0.30,
+      twinkle: Math.random() * Math.PI * 2,
+    }));
+
+    let t = 0;
+    const animate = () => {
+      t += 0.006;
+      ctx.clearRect(0, 0, w, h);
+
+      // Smooth mouse parallax (更柔和)
+      mouseX += (targetMx - mouseX) * 0.03;
+      mouseY += (targetMy - mouseY) * 0.03;
+
+      // 软光斑 - 用 source-over 叠加避免过度发光
+      ctx.globalCompositeOperation = 'source-over';
+      orbs.forEach((orb) => {
+        orb.x += orb.vx; orb.y += orb.vy;
+        if (orb.x < 0.05 || orb.x > 0.95) orb.vx *= -1;
+        if (orb.y < 0.05 || orb.y > 0.95) orb.vy *= -1;
+
+        // Subtle breathing + mouse parallax
+        const breathe = 1 + Math.sin(t + orb.phase) * 0.04;
+        const px = orb.x * w + (mouseX - w / 2) * 0.015;
+        const py = orb.y * h + (mouseY - h / 2) * 0.015;
+        const r = orb.r * breathe;
+
+        const grad = ctx.createRadialGradient(px, py, 0, px, py, r);
+        grad.addColorStop(0, orb.color);
+        grad.addColorStop(0.6, orb.color.replace(/[\d.]+\)$/, '0.08)'));
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      });
+
+      // Particles (normal blend)
+      ctx.globalCompositeOperation = 'source-over';
+      particles.forEach((p) => {
+        p.x += p.vx; p.y += p.vy;
+        p.twinkle += 0.03;
+        if (p.x < 0 || p.x > 1) p.vx *= -1;
+        if (p.y < 0 || p.y > 1) p.vy *= -1;
+
+        const tw = 0.5 + Math.sin(p.twinkle) * 0.5;
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = dark
+          ? `rgba(200, 195, 180, ${p.opacity * tw * 0.7})`
+          : `rgba(71, 85, 105, ${p.opacity * tw * 0.6})`;
+        ctx.fill();
+      });
+
+      raf = requestAnimationFrame(animate);
+    };
+
+    resize();
+    animate();
+
+    const onResize = () => resize();
+    const onMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      targetMx = e.clientX - rect.left;
+      targetMy = e.clientY - rect.top;
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('mousemove', onMove);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMove);
+    };
+  }, [dark]);
+
+  return <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none" style={{ zIndex: -1 }} aria-hidden="true" />;
+}
+
+function Hero() {
+  return (
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-20">
+      {/* Subtle grid overlay (faded toward edges) */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.06] dark:opacity-[0.10]"
+           style={{
+             backgroundImage: 'linear-gradient(rgba(99,102,241,1) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,1) 1px, transparent 1px)',
+             backgroundSize: '64px 64px',
+             maskImage: 'radial-gradient(ellipse at center, black 20%, transparent 75%)',
+             WebkitMaskImage: 'radial-gradient(ellipse at center, black 20%, transparent 75%)',
+           }}></div>
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-12 w-full grid md:grid-cols-2 gap-12 items-center">
+        <div className="reveal">
+          {/* Status badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-medium mb-8 shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+            正在创作中 · Available for collaboration
+          </div>
+
+          <h1 className="font-display text-6xl md:text-8xl font-bold tracking-tighter leading-[0.95] mb-6">
+            <span className="block">你好，</span>
+            <span className="block">我是 <span className="gradient-text">李越</span></span>
+            <span className="block mt-3 text-5xl md:text-7xl italic font-light text-neutral-700 dark:text-neutral-300">
+              <span className="gradient-text font-bold">Creator</span><span className="gradient-text">.</span>
+            </span>
+          </h1>
+
+          <p className="text-xl md:text-2xl text-neutral-700 dark:text-neutral-300 max-w-md leading-relaxed mb-3 font-medium">
+            创作者 · 设计师 · AI 探索者
+          </p>
+          <p className="text-base text-neutral-600 dark:text-neutral-400 max-w-md leading-relaxed mb-10">
+            用即梦 App 与 AI 工具记录想象与现实，把日常变成可以分享的故事。
+          </p>
+
+          <div className="flex flex-wrap gap-3">
+            <a href="#portfolio"
+               className="hover-target group inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-full font-medium text-sm hover:gap-3 transition-all">
+              查看作品
+              <Icon name="arrow-up-right" size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+            <a href="#contact"
+               className="hover-target inline-flex items-center gap-2 px-6 py-3 border border-neutral-300 dark:border-neutral-700 rounded-full font-medium text-sm hover:border-neutral-900 dark:hover:border-white transition-colors">
+              联系我
+            </a>
+          </div>
+        </div>
+
+        {/* Avatar / Portrait */}
+        <div className="reveal flex justify-center md:justify-end">
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-accent to-purple-500 rounded-full blur-2xl opacity-30 animate-pulse-slow"></div>
+            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-2xl">
+              <img src="avatar.svg"
+                   alt="李越的动漫头像" className="w-full h-full object-cover" />
+            </div>
+            {/* Floating tags */}
+            <div className="absolute -top-4 -left-4 px-3 py-1.5 glass-strong rounded-full text-xs font-medium shadow-lg animate-float">
+              ✨ AI Creator
+            </div>
+            <div className="absolute -bottom-2 -right-4 px-3 py-1.5 glass-strong rounded-full text-xs font-medium shadow-lg animate-float" style={{ animationDelay: '1.5s' }}>
+              🎨 创作者
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-xs text-neutral-500">
+        <span className="tracking-widest">SCROLL</span>
+        <div className="w-px h-12 bg-gradient-to-b from-neutral-400 to-transparent"></div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="py-24 md:py-32 px-6 lg:px-12 max-w-7xl mx-auto">
+      <div className="reveal mb-16">
+        <span className="text-xs font-medium text-accent tracking-widest uppercase">01 — About</span>
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight mt-3">关于我</h2>
+      </div>
+
+      <div className="grid md:grid-cols-12 gap-8">
+        {/* Bio */}
+        <div className="reveal md:col-span-7 p-8 md:p-10 rounded-3xl glass shadow-xl shadow-purple-500/5">
+          <h3 className="text-xl font-semibold mb-4">把灵感变成作品</h3>
+          <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
+            我是一名独立创作者，喜欢用 AI 工具与设计语言表达想法。日常使用即梦 App 创作短视频与图像作品，并在创作中不断探索 AI 与人之间的边界。
+          </p>
+          <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            相信极简的力量——少即是多。希望我的作品能让人停下来，看一眼，再多看一眼。
+          </p>
+
+          <div className="mt-8 grid grid-cols-3 gap-4">
+            <div>
+              <div className="text-3xl font-bold">50<span className="text-accent">+</span></div>
+              <div className="text-xs text-neutral-500 mt-1">完成作品</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold">3<span className="text-accent">y</span></div>
+              <div className="text-xs text-neutral-500 mt-1">创作经验</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold">∞</div>
+              <div className="text-xs text-neutral-500 mt-1">想象空间</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Interests */}
+        <div className="reveal md:col-span-5 p-8 md:p-10 rounded-3xl glass shadow-xl shadow-pink-500/5">
+          <h3 className="text-xl font-semibold mb-6">兴趣 · Interests</h3>
+          <div className="flex flex-wrap gap-2">
+            {['AI 创作','时尚设计','短视频','摄影','咖啡','旅行','阅读','音乐','开源'].map(t => (
+              <span key={t} className="px-3 py-1.5 text-sm rounded-full glass-strong hover:text-accent hover:scale-105 transition-all hover-target">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Timeline */}
+      <div className="reveal mt-16">
+        <h3 className="text-xl font-semibold mb-10">时间轴 · Timeline</h3>
+        <div className="relative pl-6 md:pl-8 border-l border-neutral-200 dark:border-neutral-800">
+          {TIMELINE.map((t, i) => (
+            <div key={i} className="relative mb-10 last:mb-0 group">
+              <div className="absolute -left-[33px] md:-left-[37px] top-1 w-4 h-4 rounded-full glass-strong border-2 border-accent group-hover:scale-125 transition-transform"></div>
+              <div className="text-sm font-medium text-accent">{t.year}</div>
+              <div className="text-lg font-semibold mt-1">{t.title}</div>
+              <div className="text-neutral-600 dark:text-neutral-400 mt-1 text-sm">{t.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Portfolio() {
+  const [filter, setFilter] = useState('全部');
+  const [active, setActive] = useState(null);
+  const categories = ['全部', ...new Set(PORTFOLIO_ITEMS.map(i => i.category))];
+  const filtered = filter === '全部' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter(i => i.category === filter);
+
+  return (
+    <section id="portfolio" className="py-24 md:py-32 px-6 lg:px-12 max-w-7xl mx-auto">
+      <div className="reveal mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <span className="text-xs font-medium text-accent tracking-widest uppercase">02 — Works</span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mt-3">作品集</h2>
+          <p className="text-neutral-600 dark:text-neutral-400 mt-3 max-w-xl">
+            来自即梦 App 的 AI 图像作品。点击任意作品查看大图。
+          </p>
+        </div>
+
+        {/* Filters */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map(c => (
+            <button key={c} onClick={() => setFilter(c)}
+                    className={`hover-target px-4 py-2 text-sm rounded-full transition-all ${
+                      filter === c
+                        ? 'bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white shadow-lg shadow-purple-500/30'
+                        : 'glass hover:scale-105'
+                    }`}>
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Masonry-ish grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filtered.map((item, i) => (
+          <div key={item.id}
+               onClick={() => setActive(item)}
+               className="reveal portfolio-card hover-target group cursor-pointer rounded-2xl overflow-hidden glass shadow-xl shadow-purple-500/10 hover:shadow-2xl hover:shadow-pink-500/20"
+               style={{ transitionDelay: `${(i % 3) * 60}ms` }}>
+            <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100/60 dark:bg-neutral-800/60">
+              <img src={item.thumbnail} alt={item.title}
+                   className="card-image w-full h-full object-cover" />
+              {/* Type badge */}
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-medium bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm">
+{'🖼️ 图片'}
+              </div>
+              {/* Hover overlay */}
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/10">
+                <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                  <Icon name="maximize-2" size={20} className="text-neutral-900" />
+                </div>
+              </div>
+            </div>
+            <div className="p-5">
+              <div className="text-xs text-accent mb-2">{item.category}</div>
+              <h3 className="font-semibold text-lg mb-1 group-hover:text-accent transition-colors">{item.title}</h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Modal */}
+      {active && <PortfolioModal item={active} onClose={() => setActive(null)} />}
+    </section>
+  );
+}
+
+function PortfolioModal({ item, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  return (
+    <div onClick={onClose}
+         className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
+      <div onClick={e => e.stopPropagation()}
+           className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto glass-strong rounded-3xl shadow-2xl">
+        <button onClick={onClose}
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 dark:bg-neutral-800/90 flex items-center justify-center hover:scale-110 transition-transform">
+          <Icon name="x" size={18} />
+        </button>
+
+        {/* Image */}
+        <div className="aspect-video bg-neutral-100 dark:bg-neutral-800 relative overflow-hidden rounded-t-3xl">
+          <img src={item.thumbnail} alt={item.title}
+               className="w-full h-full object-cover" />
+        </div>
+
+        <div className="p-6 md:p-8">
+          <div className="text-xs text-accent uppercase tracking-widest mb-2">{item.category}</div>
+          <h3 className="text-2xl md:text-3xl font-bold mb-3">{item.title}</h3>
+          <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">{item.description}</p>
+
+          <div className="flex flex-wrap gap-2">
+            {item.tags && item.tags.map(t => (
+              <span key={t} className="px-3 py-1 text-xs rounded-full bg-neutral-100 dark:bg-neutral-800">
+                #{t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Skills() {
+  const ref = useRef(null);
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) setAnimate(true); });
+    }, { threshold: 0.2 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section id="skills" ref={ref} className="py-24 md:py-32 px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto">
+        <div className="reveal mb-16">
+          <span className="text-xs font-medium text-accent tracking-widest uppercase">03 — Skills</span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mt-3">技能</h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {SKILLS.map((cat, i) => (
+            <div key={cat.category} className="reveal p-8 rounded-3xl glass shadow-xl shadow-indigo-500/5"
+                 style={{ transitionDelay: `${i * 100}ms` }}>
+              <h3 className="text-lg font-semibold mb-6 flex items-center gap-2">
+                <span className="w-1 h-5 bg-accent rounded-full"></span>
+                {cat.category}
+              </h3>
+              <div className="space-y-5">
+                {cat.items.map(s => (
+                  <div key={s.name}>
+                    <div className="flex justify-between text-sm mb-2">
+                      <span className="font-medium">{s.name}</span>
+                      <span className="text-neutral-500">{s.level}%</span>
+                    </div>
+                    <div className="h-1.5 bg-neutral-200/40 dark:bg-neutral-700/40 rounded-full overflow-hidden">
+                      <div className="skill-bar h-full bg-gradient-to-r from-accent to-purple-500 rounded-full"
+                           style={{ width: animate ? `${s.level}%` : '0%' }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+
+  const validate = () => {
+    const e = {};
+    if (!form.name.trim()) e.name = '请输入你的名字';
+    if (!form.email.trim()) e.email = '请输入邮箱';
+    else if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = '邮箱格式不正确';
+    if (!form.message.trim()) e.message = '请填写内容';
+    else if (form.message.length < 10) e.message = '至少 10 个字';
+    return e;
+  };
+
+  const submit = (ev) => {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length === 0) {
+      setStatus('success');
+      setForm({ name: '', email: '', message: '' });
+      setTimeout(() => setStatus(null), 4000);
+    }
+  };
+
+  return (
+    <section id="contact" className="py-24 md:py-32 px-6 lg:px-12 max-w-7xl mx-auto">
+      <div className="reveal mb-16 text-center">
+        <span className="text-xs font-medium text-accent tracking-widest uppercase">04 — Contact</span>
+        <h2 className="text-4xl md:text-6xl font-bold tracking-tight mt-3 max-w-3xl mx-auto">
+          一起聊聊？
+        </h2>
+        <p className="text-neutral-600 dark:text-neutral-400 mt-4 max-w-md mx-auto">
+          有合作或好玩的想法都欢迎来信。
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-12 gap-8">
+        {/* Info */}
+        <div className="reveal md:col-span-5 space-y-4">
+          <a href="mailto:wyue46624@gmail.com"
+             className="hover-target flex items-center gap-4 p-5 rounded-2xl glass hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/20 transition-all group">
+            <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center">
+              <Icon name="mail" size={20} className="text-accent" />
+            </div>
+            <div>
+              <div className="text-xs text-neutral-500">邮箱</div>
+              <div className="font-medium group-hover:text-accent transition-colors">wyue46624@gmail.com</div>
+            </div>
+          </a>
+
+          {[
+            { icon: 'github', label: 'GitHub', value: 'wyue46624-ctrl', href: 'https://github.com/wyue46624-ctrl' },
+            { icon: 'message-circle', label: '微信', value: '18503522050', href: '#' },
+            { icon: 'book-open', label: '小红书', value: '11849142724', href: 'https://www.xiaohongshu.com/user/profile/11849142724' },
+          ].map(s => (
+            <a key={s.label} href={s.href} target={s.href !== '#' ? '_blank' : undefined} rel={s.href !== '#' ? 'noopener noreferrer' : undefined}
+               className="hover-target flex items-center gap-4 p-5 rounded-2xl glass hover:scale-[1.02] hover:shadow-lg hover:shadow-accent/20 transition-all group">
+              <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center">
+                <Icon name={s.icon} size={20} className="text-accent" />
+              </div>
+              <div>
+                <div className="text-xs text-neutral-500">{s.label}</div>
+                <div className="font-medium group-hover:text-accent transition-colors">{s.value}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {/* Form */}
+        <form onSubmit={submit} className="reveal md:col-span-7 p-8 rounded-3xl glass shadow-xl shadow-purple-500/10 space-y-5">
+          <div className="grid md:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-medium text-neutral-500 mb-2">姓名</label>
+              <input type="text" value={form.name}
+                     onChange={e => setForm({ ...form, name: e.target.value })}
+                     className="w-full px-4 py-3 rounded-xl bg-white/60 dark:bg-neutral-900/60 border border-white/40 dark:border-neutral-700/40 focus:border-accent backdrop-blur-md transition-colors text-sm" />
+              {errors.name && <p className="text-xs text-red-500 mt-1.5">{errors.name}</p>}
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-neutral-500 mb-2">邮箱</label>
+              <input type="email" value={form.email}
+                     onChange={e => setForm({ ...form, email: e.target.value })}
+                     className="w-full px-4 py-3 rounded-xl bg-white/60 dark:bg-neutral-900/60 border border-white/40 dark:border-neutral-700/40 focus:border-accent backdrop-blur-md transition-colors text-sm" />
+              {errors.email && <p className="text-xs text-red-500 mt-1.5">{errors.email}</p>}
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-neutral-500 mb-2">想说的话</label>
+            <textarea value={form.message} rows="5"
+                      onChange={e => setForm({ ...form, message: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-white/60 dark:bg-neutral-900/60 border border-white/40 dark:border-neutral-700/40 focus:border-accent backdrop-blur-md transition-colors text-sm resize-none"></textarea>
+            {errors.message && <p className="text-xs text-red-500 mt-1.5">{errors.message}</p>}
+          </div>
+
+          <button type="submit"
+                  className="hover-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded-full font-medium text-sm hover:gap-3 transition-all">
+            发送消息
+            <Icon name="send" size={16} />
+          </button>
+
+          {status === 'success' && (
+            <div className="flex items-center gap-2 p-3 rounded-xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-900 text-sm text-green-700 dark:text-green-400">
+              <Icon name="check-circle" size={16} />
+              消息已发送，我会尽快回复你 ✨
+            </div>
+          )}
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="relative border-t border-white/30 dark:border-white/10 py-12 px-6 lg:px-12 mt-12">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="text-center md:text-left">
+          <div className="font-semibold text-lg mb-1">
+            <span className="text-accent">●</span> Portfolio
+          </div>
+          <div className="text-xs text-neutral-500">少即是多 · Less is more.</div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {[
+            { icon: 'github', href: 'https://github.com/wyue46624-ctrl' },
+            { icon: 'mail', href: 'mailto:wyue46624@gmail.com' },
+            { icon: 'message-circle', href: '#' },
+            { icon: 'book-open', href: 'https://www.xiaohongshu.com/user/profile/11849142724' },
+          ].map(s => (
+            <a key={s.icon} href={s.href} target={s.href !== '#' ? '_blank' : undefined} rel={s.href !== '#' ? 'noopener noreferrer' : undefined}
+               className="hover-target w-9 h-9 rounded-full glass flex items-center justify-center hover:scale-110 hover:text-accent transition-all">
+              <Icon name={s.icon} size={15} />
+            </a>
+          ))}
+        </div>
+
+        <div className="text-xs text-neutral-500">
+          © {new Date().getFullYear()} 李越. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ============== APP ============== */
+
+function App() {
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }, [dark]);
+
+  useReveal();
+
+  // Scroll progress bar
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = (window.scrollY / h) * 100;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = p + '%';
+    };
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Custom cursor
+  useEffect(() => {
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    if (!dot || !ring) return;
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    const move = (e) => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`; };
+    const animate = () => {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animate);
+    };
+    document.addEventListener('mousemove', move);
+    animate();
+
+    const enter = () => ring.classList.add('hover');
+    const leave = () => ring.classList.remove('hover');
+    const refresh = () => {
+      document.querySelectorAll('a, button, .hover-target, input, textarea').forEach(el => {
+        el.removeEventListener('mouseenter', enter);
+        el.removeEventListener('mouseleave', leave);
+        el.addEventListener('mouseenter', enter);
+        el.addEventListener('mouseleave', leave);
+      });
+    };
+    refresh();
+    const interval = setInterval(refresh, 1500);
+
+    return () => { document.removeEventListener('mousemove', move); clearInterval(interval); };
+  }, []);
+
+  return (
+    <>
+      <PageBackground dark={dark} />
+      <div className="grain"></div>
+      <Navbar dark={dark} setDark={setDark} />
+      <main className="relative">
+        <Hero />
+        <About />
+        <Portfolio />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+// Hide loader after mount (with safety fallback)
+const hideLoader = () => {
+  const loader = document.getElementById('page-loader');
+  if (loader) loader.classList.add('hidden');
+};
+window.addEventListener('load', () => setTimeout(hideLoader, 600));
+// Safety net: always hide after 3s no matter what
+setTimeout(hideLoader, 3000);
+</script>
+
+</body>
+</html>
